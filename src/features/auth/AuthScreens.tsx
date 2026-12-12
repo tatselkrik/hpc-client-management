@@ -52,7 +52,6 @@ export function LoginScreen({
   setPassword,
   setIsLoginCapsLockOn,
   handleLogin,
-  handleForgotPassword,
 }: LoginScreenProps) {
   return (
     <main className="login-screen">
@@ -63,28 +62,30 @@ export function LoginScreen({
             alt={CLINIC_NAME}
             className="login-brand-logo"
           />
-          <h1 className="login-brand-title">Client Management</h1>
+          <h1 className="login-brand-title">Sign in to your workspace</h1>
         </div>
 
         <form
-          className="login-form"
+          className="login-form sign-in-form"
           onSubmit={(event) => {
             event.preventDefault();
             void handleLogin();
           }}
         >
+          <label htmlFor="login-email">Email</label>
           <input
+            id="login-email"
             type="email"
-            placeholder="Email"
             value={email}
             onChange={(event) => setEmail(event.target.value)}
             autoComplete="email"
             disabled={isLoginBusy}
           />
 
+          <label htmlFor="login-password">Password</label>
           <input
+            id="login-password"
             type="password"
-            placeholder="Password"
             value={password}
             onChange={(event) => setPassword(event.target.value)}
             onKeyDown={(event) => setIsLoginCapsLockOn(event.getModifierState("CapsLock"))}
@@ -98,24 +99,14 @@ export function LoginScreen({
             <p className="login-warning-text">Caps Lock is on.</p>
           ) : null}
 
-          <p className="login-helper-copy">
-            Password recovery is not available yet. It will be enabled once the clinic website is available.
-          </p>
-
-          <button
-            type="button"
-            className="login-link-button"
-            onClick={() => void handleForgotPassword()}
-            disabled
-          >
-            Password recovery unavailable
-          </button>
-
           <button type="submit" disabled={isLoginBusy}>
             {loading ? "Signing in..." : "Sign In"}
           </button>
 
-          <p className="login-status-text">{status}</p>
+          {status && <p className="login-status-text" role="status">{status}</p>}
+          <p className="login-helper-copy">
+            Forgot your password? Contact your clinic administrator for help.
+          </p>
         </form>
       </div>
     </main>

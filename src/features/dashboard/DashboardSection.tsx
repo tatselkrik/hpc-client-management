@@ -1,6 +1,6 @@
 import { useClinicClock } from "../../lib/useClinicClock";
 import { StatusMessage } from "../../components/StatusMessage";
-import { AnalyticsIcon, ClientsIcon } from "../../components/icons";
+import { CalendarIcon, ClientsIcon, ClipboardIcon, FolderIcon, NoteIcon } from "../../components/icons";
 import type {
   AnalyticsDrilldownClient,
   ClientListItem,
@@ -52,13 +52,22 @@ export type DashboardSectionProps = {
   analyticsMessage: string;
 };
 
-const getRecentActivityClientTab = (type: string): ClientTab => {
+const getRecentActivityClientTab = (type: string): keyof typeof activityIcons => {
   if (type === "Progress note added") return "notes";
   if (type === "Document uploaded") return "documents";
   if (type === "Assessment uploaded") return "assessments";
   if (type === "C-SSRS updated") return "cssrs";
   if (type.startsWith("4Ps")) return "fourPs";
   return "overview";
+};
+
+const activityIcons = {
+  notes: NoteIcon,
+  documents: FolderIcon,
+  assessments: ClipboardIcon,
+  cssrs: ClipboardIcon,
+  fourPs: ClipboardIcon,
+  overview: ClientsIcon,
 };
 
 const getAttentionTone = (label: string) => {
@@ -160,23 +169,15 @@ export function DashboardSection({
 
   return (
     <div className="page-content dashboard-page">
-      <header className="dashboard-hero">
-        <div className="dashboard-hero-copy">
-          <span className="dashboard-eyebrow">Clinic operations</span>
+      <header className="workspace-header">
+        <div className="workspace-header-copy">
+          <span className="workspace-header-eyebrow">Clinic operations</span>
           <h2>Dashboard</h2>
-          <p>A focused view of the caseload, follow-up priorities, and latest work.</p>
         </div>
-
-        <div className="dashboard-today-card">
-          <span>Today</span>
+        <div className="dashboard-date">
+          {analyticsLoading && <small role="status">Refreshing clinic data…</small>}
+          <CalendarIcon />
           <strong>{dashboardDateLabel}</strong>
-          {analyticsLoading ? (
-            <small className="dashboard-refresh-state">
-              <span aria-hidden="true" /> Refreshing clinic data
-            </small>
-          ) : (
-            <small>Clinic workspace overview</small>
-          )}
         </div>
       </header>
 
@@ -201,7 +202,7 @@ export function DashboardSection({
         <article className="info-card dashboard-snapshot-card dashboard-snapshot-work">
           <div className="dashboard-snapshot-topline">
             <span className="dashboard-snapshot-icon" aria-hidden="true">
-              <AnalyticsIcon className="dashboard-card-icon" />
+              <NoteIcon className="dashboard-card-icon" />
             </span>
             <span className="dashboard-snapshot-label">Documentation</span>
           </div>
@@ -210,15 +211,17 @@ export function DashboardSection({
             <span>Recent updates</span>
           </div>
           <div className="dashboard-snapshot-meta">
-            <span>{dashboardNotesThisWeekCount.toLocaleString()} notes</span>
-            <span>{dashboardFilesThisWeekCount.toLocaleString()} files this week</span>
+            <span>
+              {dashboardNotesThisWeekCount.toLocaleString()} {dashboardNotesThisWeekCount === 1 ? "note" : "notes"} and{" "}
+              {dashboardFilesThisWeekCount.toLocaleString()} {dashboardFilesThisWeekCount === 1 ? "file" : "files"} this week
+            </span>
           </div>
         </article>
 
         <article className="info-card dashboard-snapshot-card dashboard-continue-card">
           <div className="dashboard-snapshot-topline">
             <span className="dashboard-continue-kicker">Continue care</span>
-            {selectedClient ? <span className="dashboard-client-status">{selectedClient.client_status ?? "Active"}</span> : null}
+            {selectedClient ? <span className="dashboard-client-status" data-status={selectedClient.client_status ?? "Active"}>{selectedClient.client_status ?? "Active"}</span> : null}
           </div>
           <strong className="dashboard-selected-client-name">
             {selectedClient?.client_name ?? "No client selected"}
@@ -235,7 +238,7 @@ export function DashboardSection({
               onClick={() => openSelectedClientFromDashboard("overview")}
               disabled={!selectedClientId}
             >
-              Open client
+              Open client <span aria-hidden="true">→</span>
             </button>
             <button
               type="button"
@@ -282,14 +285,11 @@ export function DashboardSection({
       <div className="dashboard-workspace-grid">
         <section className="panel dashboard-priorities-panel">
           <div className="dashboard-section-heading">
-            <div>
-              <span className="dashboard-section-kicker">Care priorities</span>
-              <h3>Needs attention</h3>
-              <p>Follow-up checks drawn from the records you can access.</p>
-            </div>
+            <h3>Needs attention</h3>
             <span className="dashboard-priority-total">
-              <strong>{attentionTotal.toLocaleString()}</strong>
-              <small>open checks</small>
+              {analyticsLoading || analyticsMessage
+                ? (analyticsLoading ? "Checking…" : "Unavailable")
+                : `${attentionTotal.toLocaleString()} open ${attentionTotal === 1 ? "check" : "checks"}`}
             </span>
           </div>
 
@@ -305,7 +305,9 @@ export function DashboardSection({
                       <h4>{item.label}</h4>
                       {item.helpText ? <p>{item.helpText}</p> : null}
                     </div>
-                    <strong className="dashboard-attention-count">{item.value.toLocaleString()}</strong>
+                    {!analyticsLoading && !analyticsMessage && (
+                      <strong className="dashboard-attention-count">{item.value.toLocaleString()}</strong>
+                    )}
                   </div>
                   {renderDashboardClientLinks(item.clients, item.emptyLabel, item.tab)}
                 </article>
@@ -316,37 +318,35 @@ export function DashboardSection({
 
         <section className="panel dashboard-activity-panel">
           <div className="dashboard-section-heading dashboard-activity-heading">
-            <div>
-              <span className="dashboard-section-kicker">Activity</span>
-              <h3>Recent work</h3>
-              <p>The five latest client and documentation updates.</p>
-            </div>
+            <h3>Recent work</h3>
           </div>
 
           {dashboardRecentActivity.length === 0 ? (
             <p className="dashboard-empty-state dashboard-activity-empty">No recent work yet.</p>
           ) : (
             <ol className="dashboard-activity-timeline">
-              {dashboardRecentActivity.map((item) => (
-                <li key={item.id}>
-                  <span className="dashboard-activity-marker" aria-hidden="true" />
-                  <div className="dashboard-activity-copy">
-                    <span className="dashboard-activity-type">{item.type}</span>
-                    <button
-                      type="button"
-                      onClick={() =>
-                        item.clientId
-                          ? openClientFromDashboard(item.clientId, getRecentActivityClientTab(item.type))
-                          : undefined
-                      }
-                      disabled={!item.clientId}
-                    >
-                      {item.clientName}
-                    </button>
+              {dashboardRecentActivity.map((item) => {
+                const tab = getRecentActivityClientTab(item.type);
+                const ActivityIcon = activityIcons[tab];
+                return (
+                  <li key={item.id}>
+                    <span className={`dashboard-activity-marker activity-${tab}`}>
+                      <ActivityIcon />
+                    </span>
+                    <div className="dashboard-activity-copy">
+                      <button
+                        type="button"
+                        onClick={() => item.clientId && openClientFromDashboard(item.clientId, tab)}
+                        disabled={!item.clientId}
+                      >
+                        {item.clientName}
+                      </button>
+                      <span>{item.type}</span>
+                    </div>
                     <small>{formatDashboardDateLabel(item.createdAt)}</small>
-                  </div>
-                </li>
-              ))}
+                  </li>
+                );
+              })}
             </ol>
           )}
         </section>

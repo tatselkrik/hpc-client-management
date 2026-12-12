@@ -3,6 +3,16 @@
 This file records versioned source changes. Selected stable milestones also
 have tagged GitHub releases; intermediate source commits remain in Git history.
 
+## 0.3.9 - 2026-12-12
+
+- Moved follow-ups and recent activity higher on the Dashboard. Added direct
+  visual cues for each activity and a clearer status while checks load.
+- Refreshed shared headings, typography, sidebar icons and theme colors.
+  Navigation adapts to narrow windows and scrolls on short screens.
+- Kept email and password labels visible throughout sign-in.
+- Replaced the application tour with 13 screenshots using fictional data.
+  This desktop update uses the existing 0.3.8 backend and updater channel.
+
 ## 0.3.8 - 2026-10-19
 
 - Added immediate local session locking, identity-scoped workspace cleanup and
