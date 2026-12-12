@@ -39,7 +39,24 @@ const publicValuePatterns = [
   /https?:\/\/[a-z0-9]{20}\.supabase\.co\b/i,
 ];
 
+const screenshotTour = [
+  "docs/screenshots/login-v0.3.9.png",
+  "docs/screenshots/dashboard-v0.3.9.png",
+  "docs/screenshots/clients-v0.3.9.png",
+  "docs/screenshots/calendar-v0.3.9.png",
+  "docs/screenshots/calendar-status-board-v0.3.9.png",
+  "docs/screenshots/calendar-my-availability-v0.3.9.png",
+  "docs/screenshots/calendar-team-availability-v0.3.9.png",
+  "docs/screenshots/calendar-clinic-setup-v0.3.9.png",
+  "docs/screenshots/analytics-v0.3.9.png",
+  "docs/screenshots/care-team-v0.3.9.png",
+  "docs/screenshots/settings-v0.3.9.png",
+  "docs/screenshots/about-v0.3.9.png",
+  "docs/screenshots/profile-v0.3.9.png",
+];
+
 const approvedScreenshots = [
+  ...screenshotTour,
   "docs/screenshots/about-v0.3.5.jpg",
   "docs/screenshots/analytics-v0.3.5.jpg",
   "docs/screenshots/calendar-clinic-setup-v0.3.5.jpg",
@@ -110,7 +127,7 @@ test("public source excludes private operational artifacts", async () => {
   expect(files.some((path) => path.startsWith("docs/mockups/"))).toBe(false);
   expect(
     files.filter((path) => path.startsWith("docs/screenshots/")).sort()
-  ).toEqual(approvedScreenshots);
+  ).toEqual([...approvedScreenshots].sort());
   expect(files.some((path) => path.startsWith("private-backups/"))).toBe(false);
 });
 
@@ -158,21 +175,6 @@ test("historical Word XML follows public privacy checks", async () => {
 test("application tour keeps approved screenshots ordered and collapsible", async () => {
   const files = await collectPublicFiles();
   const readme = await readFile(resolve(root, "README.md"), "utf8");
-  const screenshotTour = [
-    "docs/screenshots/login-v0.3.5.jpg",
-    "docs/screenshots/dashboard-v0.3.5.jpg",
-    "docs/screenshots/clients-v0.3.5.jpg",
-    "docs/screenshots/calendar-v0.3.5.jpg",
-    "docs/screenshots/calendar-status-board-v0.3.5.jpg",
-    "docs/screenshots/calendar-my-availability-v0.3.5.jpg",
-    "docs/screenshots/calendar-team-availability-v0.3.5.jpg",
-    "docs/screenshots/calendar-clinic-setup-v0.3.5.jpg",
-    "docs/screenshots/analytics-v0.3.5.jpg",
-    "docs/screenshots/care-team-v0.3.5.jpg",
-    "docs/screenshots/settings-v0.3.5.jpg",
-    "docs/screenshots/about-v0.3.5.jpg",
-    "docs/screenshots/profile-v0.3.5.jpg",
-  ];
 
   let previousPosition = -1;
   for (const path of screenshotTour) {

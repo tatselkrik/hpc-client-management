@@ -188,8 +188,6 @@
   min-height: var(--control-height-sm);
 }
 
-.nav-button,
-.profile-card,
 .client-list-item,
 .document-list-item {
   border-radius: var(--radius-md);
@@ -202,17 +200,11 @@
 
 
 /* Navigation and tab buttons should stay flat: no heavy button border treatment. */
-.nav-button,
 .tab,
 .preview-tab-row .tab {
   border: 0;
   box-shadow: none;
   outline-offset: 3px;
-}
-
-.nav-button {
-  height: auto;
-  min-height: 52px;
 }
 
 .tab,

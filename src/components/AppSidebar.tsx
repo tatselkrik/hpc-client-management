@@ -64,12 +64,12 @@ export function AppSidebar({
   handleLogout,
 }: AppSidebarProps) {
   const [isNarrowLayout, setIsNarrowLayout] = useState(
-    () => typeof window !== "undefined" && window.innerWidth <= 760
+    () => typeof window !== "undefined" && window.innerWidth <= 900
   );
   const isSidebarCompact = isSidebarCollapsed || isNarrowLayout;
 
   useEffect(() => {
-    const handleWindowResize = () => setIsNarrowLayout(window.innerWidth <= 760);
+    const handleWindowResize = () => setIsNarrowLayout(window.innerWidth <= 900);
 
     window.addEventListener("resize", handleWindowResize);
     return () => window.removeEventListener("resize", handleWindowResize);

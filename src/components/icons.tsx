@@ -1,52 +1,85 @@
-export const DashboardIcon = ({ className = "nav-icon" }: { className?: string }) => (
-  <svg viewBox="0 0 24 24" className={className} aria-hidden="true">
-    <rect x="3" y="3" width="8" height="8" rx="2" fill="currentColor" opacity="0.9" />
-    <rect x="13" y="3" width="8" height="5" rx="2" fill="currentColor" opacity="0.72" />
-    <rect x="13" y="10" width="8" height="11" rx="2" fill="currentColor" opacity="0.9" />
-    <rect x="3" y="13" width="8" height="8" rx="2" fill="currentColor" opacity="0.72" />
-  </svg>
+import type { ReactNode } from "react";
+
+type IconProps = { className?: string };
+
+function LineIcon({ className = "nav-icon", children }: IconProps & { children: ReactNode }) {
+  return (
+    <svg viewBox="0 0 24 24" className={className} aria-hidden="true" fill="none"
+      stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+      {children}
+    </svg>
+  );
+}
+
+export const DashboardIcon = (props: IconProps) => (
+  <LineIcon {...props}>
+    <rect x="3" y="3" width="7" height="7" rx="1.5" />
+    <rect x="14" y="3" width="7" height="7" rx="1.5" />
+    <rect x="3" y="14" width="7" height="7" rx="1.5" />
+    <rect x="14" y="14" width="7" height="7" rx="1.5" />
+  </LineIcon>
 );
 
-export const ClientsIcon = ({ className = "nav-icon" }: { className?: string }) => (
-  <svg viewBox="0 0 24 24" className={className} aria-hidden="true">
-    <path d="M8 12a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7Zm8 2a3 3 0 1 0 0-6 3 3 0 0 0 0 6ZM3.5 19.5c0-2.6 2.7-4.5 6.1-4.5s6.1 1.9 6.1 4.5V21H3.5v-1.5Zm12.3 1.5v-1c0-1.2-.4-2.3-1.1-3.1 2.7.2 5.8 1.5 5.8 4.1V21h-4.7Z" fill="currentColor" />
-  </svg>
+export const ClientsIcon = (props: IconProps) => (
+  <LineIcon {...props}>
+    <circle cx="9" cy="8" r="3.6" />
+    <path d="M2.5 20v-1a5 5 0 0 1 5-5h3a5 5 0 0 1 5 5v1M16 4.6a3.6 3.6 0 0 1 0 6.8M18 14.5a5 5 0 0 1 3.5 4.8v.7" />
+  </LineIcon>
 );
 
-export const CalendarIcon = ({ className = "nav-icon" }: { className?: string }) => (
-  <svg viewBox="0 0 24 24" className={className} aria-hidden="true">
-    <path d="M7 2h2v2h6V2h2v2h1.5A2.5 2.5 0 0 1 21 6.5v12a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 18.5v-12A2.5 2.5 0 0 1 5.5 4H7V2Zm11.5 7h-13v9.5c0 .28.22.5.5.5h12c.28 0 .5-.22.5-.5V9ZM7 11h3v3H7v-3Zm4 0h3v3h-3v-3Zm4 0h3v3h-3v-3ZM7 15h3v3H7v-3Zm4 0h3v3h-3v-3Z" fill="currentColor" />
-  </svg>
+export const CalendarIcon = (props: IconProps) => (
+  <LineIcon {...props}>
+    <rect x="3" y="5" width="18" height="16" rx="3" />
+    <path d="M7 3v4m10-4v4M3 10h18M8 14h2m4 0h2m-8 3.5h2" />
+  </LineIcon>
 );
 
-export const AnalyticsIcon = ({ className = "nav-icon" }: { className?: string }) => (
-  <svg viewBox="0 0 24 24" className={className} aria-hidden="true">
-    <path d="M5 19.5h14v1.5H3V4h2v15.5Zm3-2.5H6v-5h2v5Zm5 0h-2V7h2v10Zm5 0h-2V10h2v7Z" fill="currentColor" />
-  </svg>
+export const AnalyticsIcon = (props: IconProps) => (
+  <LineIcon {...props}><path d="M3 3v17a1 1 0 0 0 1 1h17M8 16v-5m5 5V4m5 12V8" /></LineIcon>
 );
 
-export const CareTeamIcon = ({ className = "nav-icon" }: { className?: string }) => (
-  <svg viewBox="0 0 24 24" className={className} aria-hidden="true">
-    <path d="M8 11.5a3 3 0 1 0 0-6 3 3 0 0 0 0 6Zm8 1a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5ZM3 19c0-2.5 2.3-4.5 5.2-4.5S13.5 16.5 13.5 19v1.25H3V19Zm11 1.25V19c0-.96-.25-1.85-.7-2.62 2.35.26 5.2 1.46 5.2 3.87v.75H14Z" fill="currentColor" />
-  </svg>
+export const CareTeamIcon = (props: IconProps) => (
+  <LineIcon {...props}>
+    <path d="M12 21 4 13C-2 6 6 0 12 6c6-6 14 0 8 7Z" />
+    <path d="M9 11.5h6m-3-3v6" />
+  </LineIcon>
 );
 
-export const SettingsIcon = ({ className = "nav-icon" }: { className?: string }) => (
-  <svg viewBox="0 0 24 24" className={className} aria-hidden="true">
-    <path d="M19.3 13.5c.04-.49.04-.99 0-1.5l1.7-1.3a1 1 0 0 0 .24-1.32l-1.6-2.76a1 1 0 0 0-1.25-.44l-2 .8a7.9 7.9 0 0 0-1.3-.75l-.3-2.13a1 1 0 0 0-1-.85h-3.2a1 1 0 0 0-1 .85l-.3 2.13c-.46.2-.9.45-1.3.75l-2-.8a1 1 0 0 0-1.25.44L2.76 9.38A1 1 0 0 0 3 10.7L4.7 12c-.04.51-.04 1.01 0 1.5L3 14.8a1 1 0 0 0-.24 1.32l1.6 2.76a1 1 0 0 0 1.25.44l2-.8c.4.3.84.55 1.3.75l.3 2.13a1 1 0 0 0 1 .85h3.2a1 1 0 0 0 1-.85l.3-2.13c.46-.2.9-.45 1.3-.75l2 .8a1 1 0 0 0 1.25-.44l1.6-2.76a1 1 0 0 0-.24-1.32l-1.7-1.3ZM12 15.5A3.5 3.5 0 1 1 12 8a3.5 3.5 0 0 1 0 7.5Z" fill="currentColor" />
-  </svg>
+export const SettingsIcon = (props: IconProps) => (
+  <LineIcon {...props}>
+    <path d="m9.5 4 .7-2h3.6l.7 2 2.8 1.6 2.1-.4 1.8 3.2-1.4 1.5v4.2l1.4 1.5-1.8 3.2-2.1-.4-2.8 1.6-.7 2h-3.6l-.7-2-2.8-1.6-2.1.4-1.8-3.2 1.4-1.5V9.9L2.8 8.4l1.8-3.2 2.1.4Z" />
+    <circle cx="12" cy="12" r="3.4" />
+  </LineIcon>
 );
 
-export const AboutIcon = ({ className = "toolbar-icon" }: { className?: string }) => (
-  <svg viewBox="0 0 24 24" className={className} aria-hidden="true">
-    <path d="M12 2.75a9.25 9.25 0 1 0 0 18.5 9.25 9.25 0 0 0 0-18.5Zm0 4a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 0 1 0-2.4Zm1.25 10h-2.5v-1.5h.5v-3h-.5v-1.5h2v4.5h.5v1.5Z" fill="currentColor" />
-  </svg>
+export const AboutIcon = ({ className = "toolbar-icon" }: IconProps) => (
+  <LineIcon className={className}>
+    <circle cx="12" cy="12" r="9.5" />
+    <path d="M11 11h1v5m-1.5 0h3M12 7.5v.2" />
+  </LineIcon>
 );
 
-export const SignOutIcon = ({ className = "nav-icon" }: { className?: string }) => (
-  <svg viewBox="0 0 24 24" className={className} aria-hidden="true">
-    <path d="M10 4H6a2 2 0 0 0-2 2v12c0 1.1.9 2 2 2h4v-2H6V6h4V4Zm5.3 3.3-1.4 1.4 1.8 1.8H9v2h6.7l-1.8 1.8 1.4 1.4L20.5 11l-5.2-3.7Z" fill="currentColor" />
-  </svg>
+export const SignOutIcon = (props: IconProps) => (
+  <LineIcon {...props}><path d="M10 4H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h5m-1-8h12m-4-4 4 4-4 4" /></LineIcon>
+);
+
+export const NoteIcon = (props: IconProps) => (
+  <LineIcon {...props}>
+    <path d="M13 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V10Zm0 0v7h7M8 14h8m-8 3h5" />
+  </LineIcon>
+);
+
+export const FolderIcon = (props: IconProps) => (
+  <LineIcon {...props}>
+    <path d="M2 6a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2Zm0 4h20" />
+  </LineIcon>
+);
+
+export const ClipboardIcon = (props: IconProps) => (
+  <LineIcon {...props}>
+    <rect x="8" y="2" width="8" height="5" rx="2" />
+    <path d="M8 4.5H6a2 2 0 0 0-2 2V20a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V6.5a2 2 0 0 0-2-2h-2M8.5 14l2.5 2.5 5-5" />
+  </LineIcon>
 );
 
 export const SearchIcon = ({ className = "toolbar-icon" }: { className?: string }) => (

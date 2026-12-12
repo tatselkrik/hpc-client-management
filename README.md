@@ -6,24 +6,22 @@ HPC Client Management is a Windows desktop application for clinic client
 records, clinical documentation, care-team access, analytics, appointment
 scheduling, and day-to-day administrative workflows.
 
-**Current version:** 0.3.8
+**Current version:** 0.3.9
 
 **Platform:** Windows desktop · **Distribution:** Public source; production configuration is supplied privately
 
-[User guide](docs/user-guide-0.3.8.md) · [Release log](#release-log) ·
+[User guide](docs/user-guide-0.3.9.md) · [Release log](#release-log) ·
 [Application tour](#application-tour) · [Developer setup](#developer-setup)
 
-## What's new in 0.3.8
+## What's new in 0.3.9
 
-- Immediate local locking, identity-scoped cache cleanup and memory-only sessions.
-- Client-bound atomic saves, checked conflicts and audited administration.
-- Passphrase-encrypted backups, bounded restore requests and verified upload content.
-- Audited aggregate CSV exports with small-group suppression and narrower native writes.
-- Refreshed update authorization and a patched image parser dependency.
-- Retains the export improvements introduced in 0.3.7.
+- See follow-ups and recent activity sooner on the redesigned Dashboard.
+- Open a client or add a note from the **Continue care** card.
+- Use compact navigation on narrow windows and scroll to reach **Sign Out**.
+- Read persistent sign-in labels and clearer headings across all four themes.
 
-Apply the matching migrations and deploy the five changed Edge Functions before
-updating desktops. Building or installing the app does not deploy its backend.
+This desktop update works with the 0.3.8 backend. It requires no new database
+migration or Edge Function deployment.
 
 ## Appointment Calendar
 
@@ -87,6 +85,7 @@ have tagged releases; source history does not publish a production installer.
 
 | Version | Released | Summary |
 | --- | --- | --- |
+| [0.3.9](CHANGELOG.md#039---2026-12-12) | 2026-12-12 | Redesigned Dashboard, compact navigation, clearer sign-in and refreshed application tour |
 | [0.3.8](CHANGELOG.md#038---2026-10-19) | 2026-10-19 | Session and access hardening, atomic audited changes, encrypted backups, verified uploads and protected exports |
 | [0.3.7](CHANGELOG.md#037---2026-10-16) | 2026-10-16 | Editable presentation export improvements, reporting filters, CSV formula handling and Philippine-time fixes |
 | [0.3.6](CHANGELOG.md#036---2026-10-12) | 2026-10-12 | Password-only authentication transition, calendar correctness and loading fixes, and updated operator documentation |
@@ -101,100 +100,97 @@ time, including MFA before 0.3.6.
 
 ## Application tour
 
-The approved version 0.3.5 screenshots below have clinic-specific account
-details and identifying information blurred. They are historical examples:
-0.3.6 no longer provides MFA enrollment in Profile, and About shows the newer
-version and release notes. Updated screenshots will be added after privacy
-review; the approved Calendar gallery is retained below.
+Explore version 0.3.9 below. These screens use generic branding and fictional
+records. The controls you see depend on your role.
 
 <details>
 <summary><strong>Login</strong></summary>
 
-![HPC Client Management sign-in screen](docs/screenshots/login-v0.3.5.jpg)
+![HPC Client Management sign-in screen](docs/screenshots/login-v0.3.9.png)
 
 </details>
 
 <details>
 <summary><strong>Dashboard</strong></summary>
 
-![HPC Client Management dashboard](docs/screenshots/dashboard-v0.3.5.jpg)
+![HPC Client Management dashboard](docs/screenshots/dashboard-v0.3.9.png)
 
 </details>
 
 <details>
 <summary><strong>Clients</strong></summary>
 
-![HPC Client Management client workspace](docs/screenshots/clients-v0.3.5.jpg)
+![HPC Client Management client workspace](docs/screenshots/clients-v0.3.9.png)
 
 </details>
 
 <details>
 <summary><strong>Calendar</strong></summary>
 
-![HPC Client Management appointment calendar](docs/screenshots/calendar-v0.3.5.jpg)
+![HPC Client Management appointment calendar](docs/screenshots/calendar-v0.3.9.png)
 
 </details>
 
 <details>
 <summary><strong>Status Board</strong></summary>
 
-![HPC Client Management appointment status board](docs/screenshots/calendar-status-board-v0.3.5.jpg)
+![HPC Client Management appointment status board](docs/screenshots/calendar-status-board-v0.3.9.png)
 
 </details>
 
 <details>
 <summary><strong>My Availability</strong></summary>
 
-![HPC Client Management clinician availability](docs/screenshots/calendar-my-availability-v0.3.5.jpg)
+![HPC Client Management clinician availability](docs/screenshots/calendar-my-availability-v0.3.9.png)
 
 </details>
 
 <details>
 <summary><strong>Team Availability</strong></summary>
 
-![HPC Client Management team availability](docs/screenshots/calendar-team-availability-v0.3.5.jpg)
+![HPC Client Management team availability](docs/screenshots/calendar-team-availability-v0.3.9.png)
 
 </details>
 
 <details>
 <summary><strong>Clinic Setup</strong></summary>
 
-![HPC Client Management clinic calendar setup](docs/screenshots/calendar-clinic-setup-v0.3.5.jpg)
+![HPC Client Management clinic calendar setup](docs/screenshots/calendar-clinic-setup-v0.3.9.png)
 
 </details>
 
 <details>
 <summary><strong>Analytics</strong></summary>
 
-![HPC Client Management analytics](docs/screenshots/analytics-v0.3.5.jpg)
+![HPC Client Management analytics](docs/screenshots/analytics-v0.3.9.png)
 
 </details>
 
 <details>
 <summary><strong>Care Team</strong></summary>
 
-![HPC Client Management Care Team](docs/screenshots/care-team-v0.3.5.jpg)
+![HPC Client Management Care Team](docs/screenshots/care-team-v0.3.9.png)
 
 </details>
 
 <details>
 <summary><strong>Settings</strong></summary>
 
-![HPC Client Management settings](docs/screenshots/settings-v0.3.5.jpg)
+![HPC Client Management settings](docs/screenshots/settings-v0.3.9.png)
 
 </details>
 
 <details>
 <summary><strong>About</strong></summary>
 
-![HPC Client Management About page and signed updater](docs/screenshots/about-v0.3.5.jpg)
+![HPC Client Management About page and signed updater](docs/screenshots/about-v0.3.9.png)
 
 </details>
 
 <details>
 <summary><strong>Profile</strong></summary>
 
-![Historical version 0.3.5 profile with MFA controls, removed in 0.3.6](docs/screenshots/profile-v0.3.5.jpg)
+![Profile and account settings](docs/screenshots/profile-v0.3.9.png)
 
 </details>
 
@@ -211,9 +207,8 @@ review; the approved Calendar gallery is retained below.
 This repository is a privacy-safe source snapshot. It contains no clinic data,
 real clinic branding, clinic contact details, live Supabase project references,
 updater endpoints, signing material, deployment credentials, private backups,
-or unredacted operational screenshots. The published screenshots were reviewed
-and deliberately blurred; names and contact details in tests and examples are
-fictional.
+or unredacted operational screenshots. The current tour uses synthetic examples.
+Earlier screenshots retain their original privacy redactions.
 
 The deployed clinic application is configured separately with local environment
 values and private operational assets. Those values are intentionally not
@@ -221,7 +216,7 @@ recoverable from this repository.
 
 ## Documentation
 
-- [Version 0.3.8 user guide](docs/user-guide-0.3.8.md): sign-in, role permissions,
+- [Version 0.3.9 user guide](docs/user-guide-0.3.9.md): sign-in, role permissions,
   records, appointments, administration, and updates
 - [Release history](CHANGELOG.md): versioned changes and stable milestones
 - [Authentication and rollout requirements](docs/authentication.md)
